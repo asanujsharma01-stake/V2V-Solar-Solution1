@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V2V Solar Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0b1a2b;color:#fff}
+header{padding:60px 20px;text-align:center;background:linear-gradient(135deg,#001f3f,#003366)}
+header h1{font-size:42px;color:#ffcc00}
+header p{margin-top:10px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;padding:40px;gap:30px}
+.hero img{width:350px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.section{padding:30px;margin:20px;background:#112b45;border-radius:15px;animation:fadeIn 1s ease}
+h2{color:#ffcc00;margin-bottom:10px}
+ul{line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#0f2438;padding:20px;border-radius:12px;text-align:center;transition:0.3s}
+.card:hover{transform:translateY(-5px);background:#173a5c}
+.form{display:flex;flex-direction:column;gap:10px}
+input,textarea{padding:10px;border:none;border-radius:8px}
+button{padding:12px;background:#ffcc00;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#ffd633}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;padding:15px;border-radius:50%;font-size:22px;text-decoration:none}
+.footer{text-align:center;padding:20px;background:#001f3f;margin-top:20px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>V2V SOLAR SOLUTIONS</h1>
+<p>आज सोलर अपनाएं, कल सुरक्षित बनाएं!</p>
+<p>(बिजली का बिल जीरो - भविष्य होगा रोशन)</p>
+</header>
+
+<section class="hero">
+<img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" alt="Solar Panel">
+<img src="https://images.unsplash.com/photo-1584270354949-1b5cbd9a8b5b" alt="Solar House">
+</section>
+
+<div class="section">
+<h2>सोलर सिस्टम उपलब्ध</h2>
+<ul>
+<li>1KW, 2KW, 3KW, 5KW सोलर प्लांट</li>
+<li>On-Grid / Hybrid सिस्टम</li>
+<li>High Efficiency Panels</li>
+<li>25 साल वारंटी</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>सरकारी सब्सिडी</h2>
+<ul>
+<li>1KW – ₹30,000</li>
+<li>2KW – ₹60,000</li>
+<li>3KW – ₹78,000</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>फायदे</h2>
+<ul>
+<li>80-90% बिल कम</li>
+<li>4-5 साल में पैसा वसूल</li>
+<li>25 साल तक बिजली</li>
+<li>Eco-friendly</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>हमारी सेवाएं</h2>
+<div class="grid">
+<div class="card">फ्री साइट विजिट</div>
+<div class="card">इंस्टॉलेशन</div>
+<div class="card">नेट मीटरिंग</div>
+<div class="card">मेंटेनेंस</div>
+</div>
+</div>
+
+<div class="section">
+<h2>ROI कैलकुलेटर (Savings Calculator)</h2>
+<div class="form">
+<input type="number" id="bill" placeholder="Monthly Electricity Bill (₹)">
+<input type="number" id="systemCost" placeholder="System Cost (₹ approx)">
+<button onclick="calculateROI()">Calculate Savings</button>
+<p id="result"></p>
+</div>
+</div>
+
+<div class="section">
+<h2>बुक फ्री सर्वे</h2>
+<form class="form" onsubmit="sendToWhatsApp(event)">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<textarea id="msg" placeholder="Your Requirement"></textarea>
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<a class="whatsapp" href="https://wa.me/917007551196" target="_blank">💬</a>
+
+<div class="footer">
+<p>Contact: 7007551196 | 8009292999</p>
+<p>Lucknow, Uttar Pradesh</p>
+</div>
+
+<script>
+function sendToWhatsApp(e){
+e.preventDefault();
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let msg=document.getElementById('msg').value;
+let url=`https://wa.me/917007551196?text=Name:${name}%0APhone:${phone}%0ARequirement:${msg}`;
+window.open(url,'_blank');
+}
+function calculateROI(){
+let bill=document.getElementById('bill').value;
+let cost=document.getElementById('systemCost').value;
+if(!bill||!cost){alert('Please enter values');return;}
+let yearlySavings=bill*12*0.85;
+let payback=(cost/yearlySavings).toFixed(1);
+document.getElementById('result').innerHTML=`Estimated Yearly Savings: ₹${yearlySavings}<br>Payback Time: ${payback} years`;
+}
+</script>
+
+</body>
+</html>
